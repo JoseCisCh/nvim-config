@@ -13,6 +13,11 @@ dap.adapters["pwa-node"] = {
     }
 }
 
+-- Configure Nvim to use .vscode/launch.json for javascript typescript projects
+require('dap.ext.vscode').load_launchjs(nil, {
+  ['pwa-node'] = {'javascript', 'typescript'},
+})
+
 -- Python adapter --
 dap.adapters.python = function(cb, config)
     if config.request == 'attach' then
@@ -41,30 +46,6 @@ dap.adapters.python = function(cb, config)
 end
 
 ----- DAP configurations -----
-
--- Javascript configuration --
-dap.configurations.javascript = {
-    {
-        type = 'pwa-node',
-        request = 'launch',
-        name = 'Launch file',
-        program = '${file}',
-        cwd = '${workspaceFolder}',
-    },
-}
-
--- Typescript configuration --
-dap.configurations.typescript = {
-    {
-        type = 'pwa-node',
-        request = 'launch',
-        name = 'Launch program',
-        program = '${file}',
-        cwd = '${workspaceFolder}',
-        sourceMaps = true,
-        protocol = 'inspector',
-    },
-}
 
 -- Python configuration --
 dap.configurations.python = {
