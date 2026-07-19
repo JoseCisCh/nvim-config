@@ -34,7 +34,7 @@ vim.opt.colorcolumn = "80"
 
 -- Setting tree-sitter as the folding method
 vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
+-- vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
 
 -- Other recommended configs for folding
 vim.opt.foldlevel = 99        -- open folds by default
